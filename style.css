@@ -334,6 +334,26 @@ button { font: inherit; }
   text-align: center;
 }
 
+.project-royal {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 4.3vw, 4rem);
+  background: linear-gradient(120deg, #edf5fe, #f7eef5);
+  text-align: left;
+}
+
+.project-royal .project-copy { padding: 0; }
+.project-royal .project-copy h3 { font-size: clamp(1.625rem, 3vw, 2.5rem); }
+.project-royal .project-copy p { text-wrap: pretty; }
+
+.royal-icon {
+  width: clamp(3.5rem, 10vw, 7rem);
+  height: auto;
+  flex: none;
+  border-radius: 23%;
+}
+
 .project-ai {
   background: radial-gradient(ellipse at 50% 100%, #111e5b, #0a1129 76%);
   color: #f7f9ff;

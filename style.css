@@ -334,20 +334,20 @@ button { font: inherit; }
   text-align: center;
 }
 
-.project-royal {
-  grid-column: 1 / -1;
+.project-app {
   flex-direction: row;
   gap: 1rem;
-  padding: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 4.3vw, 4rem);
-  background: linear-gradient(120deg, #edf5fe, #f7eef5);
+  padding: clamp(1rem, 3vw, 2.5rem);
   text-align: left;
 }
 
-.project-royal .project-copy { padding: 0; }
-.project-royal .project-copy h3 { font-size: clamp(1.625rem, 3vw, 2.5rem); }
-.project-royal .project-copy p { text-wrap: pretty; }
+.project-royal { background: linear-gradient(120deg, #edf5fe, #f7eef5); }
+.project-diary { background: linear-gradient(120deg, #eef4ff, #dcecff); }
+.project-app .project-copy { padding: 0; }
+.project-app .project-copy h3 { font-size: clamp(1.625rem, 3vw, 2.5rem); }
+.project-app .project-copy p { text-wrap: pretty; }
 
-.royal-icon {
+.project-icon {
   width: clamp(3.5rem, 10vw, 7rem);
   height: auto;
   flex: none;
@@ -472,6 +472,10 @@ button { font: inherit; }
 }
 
 .footer-content nav a:hover { color: var(--blue); }
+
+@media (max-width: 960px) {
+  .project-app { grid-column: 1 / -1; }
+}
 
 @media (max-width: 800px) {
   .article-grid { gap: .625rem; }

@@ -3,7 +3,8 @@
   --ink: #1d1d1f;
   --muted: #555860;
   --blue: #0066cc;
-  --blue-hover: #0055ad;
+  --button-fill: var(--blue);
+  --button-hover: #0055ad;
   --line: #dfe4ea;
   --paper: #fff;
   --panel: #f5f5f7;
@@ -192,8 +193,8 @@ button { font: inherit; }
   transition: background-color .18s, color .18s, border-color .18s;
 }
 
-.button-primary { background: var(--blue); color: #fff; }
-.button-primary:hover { background: var(--blue-hover); }
+.button-primary { background: var(--button-fill); color: #fff; }
+.button-primary:hover { background: var(--button-hover); }
 .button-secondary { color: var(--blue); border-color: #9bbdde; }
 .button-secondary:hover { background: #eaf4ff; border-color: var(--blue); }
 
@@ -558,6 +559,66 @@ button { font: inherit; }
 
 @media (max-width: 380px) {
   .hero h1 { font-size: clamp(1.85rem, 10vw, 2.5rem); }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ink: #f5f5f7;
+    --muted: #b7bfcc;
+    --blue: #77baff;
+    --button-fill: #1268d7;
+    --button-hover: #1a70df;
+    --line: #353a44;
+    --paper: #0b0d11;
+    --panel: #14161b;
+  }
+
+  :focus-visible { outline-color: var(--blue); }
+  .site-header {
+    background: rgb(14 18 26 / .92);
+    border-color: rgb(255 255 255 / .09);
+  }
+  .nav-links a { color: #d4dae4; }
+  .hero {
+    background: radial-gradient(ellipse 70% 58% at 50% 0, #14253e, transparent),
+                linear-gradient(180deg, #0e121a, var(--paper) 85%);
+  }
+  .hero-eyebrow { color: #aec7e4; }
+  .hero-accent {
+    color: var(--blue);
+    background-image: linear-gradient(110deg, #60a6ff 12%, #8ae0ff 90%);
+  }
+  .button-secondary { border-color: #497cb2; }
+  .button-secondary:hover { background: #1b3655; }
+
+  /* Soften the bright sky while keeping the sail and its reflection clear. */
+  .hero-media { position: relative; background: #152336; }
+  .hero-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, #08163780, #0e1b3838 42%, transparent 70%, #030b1c38);
+  }
+
+  .article-card { background: #272520; border-color: rgb(255 255 255 / .06); }
+  .article-card.swift { background: #192634; }
+  .article-card.machine-learning { background: #22243a; }
+  .article-card:hover { box-shadow: 0 .6rem 1.4rem rgb(0 0 0 / .3); }
+  .article-meta { color: #c2cbd9; }
+  .card-arrow {
+    background: rgb(255 255 255 / .07);
+    border-color: rgb(255 255 255 / .1);
+    color: #b1d6ff;
+  }
+
+  .project-card { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .055); }
+  .project-royal { background: linear-gradient(120deg, #1b2a3c, #342637); }
+  .project-diary { background: linear-gradient(120deg, #19283e, #1b3554); }
+  .project-life { background: linear-gradient(155deg, #32232a, #211b24); }
+  .project-life .project-category { color: #deb6c5; }
+  .heart { color: #ff829c; }
 }
 
 @media (prefers-reduced-motion: reduce) {
